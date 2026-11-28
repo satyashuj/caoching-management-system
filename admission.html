@@ -2,303 +2,313 @@
 <html>
 <head>
 <title>Admission</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <style>
-
-body{
-font-family:Arial;
-margin:0;
-background:#f4f4f4;
+*{
+    box-sizing:border-box;
 }
 
-header{
-background:#2c7be5;
-color:white;
-text-align:center;
-padding:20px;
-}
-
-nav{
-background:#333;
-padding:12px;
-text-align:center;
-}
-
-nav a{
-color:white;
-margin:15px;
-text-decoration:none;
-font-weight:bold;
-}
-
-.container{
-display:flex;
-justify-content:center;
-gap:40px;
-padding:40px;
-}
-
-.formBox{
-background:white;
-padding:25px;
-width:320px;
-box-shadow:0 0 10px rgba(0,0,0,0.2);
-}
-
-input,textarea{
-display:block;
-margin:10px auto;
-padding:10px;
-width:90%;
-}
-
-  /* BODY */
+/* ANIMATED COLORFUL BACKGROUND */
 body{
     margin:0;
     font-family:Arial, sans-serif;
-    background:linear-gradient(135deg,#0f172a,#1e293b);
+    background:linear-gradient(135deg,#0f172a,#1e1b4b,#311042,#0c2d48);
+    background-size:300% 300%;
+    animation:bgShift 12s ease infinite;
     color:white;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
 }
 
-/* MAIN CONTAINER */
+@keyframes bgShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(90deg,rgba(0,195,255,0.18),rgba(138,43,226,0.22),rgba(255,77,109,0.18));
+    backdrop-filter:blur(12px);
+    text-align:center;
+    padding:26px 20px;
+    border-bottom:2px solid transparent;
+    border-image:linear-gradient(90deg,#00c3ff,#a855f7,#ff4d6d,#facc15,#00c3ff) 1;
+}
+
+header h1{
+    margin:0;
+    font-size:36px;
+    background:linear-gradient(90deg,#00f2fe,#a855f7,#ff4d6d,#facc15);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 25px rgba(168,85,247,0.4);
+}
+
+header p{
+    margin:8px 0 0;
+    color:#e2e8f0;
+    font-size:17px;
+}
+
+/* NAVBAR */
+nav{
+    background:rgba(15,23,42,0.85);
+    backdrop-filter:blur(10px);
+    padding:14px 10px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+nav a{
+    display:inline-block;
+    color:white;
+    margin:6px 10px;
+    padding:9px 20px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    transition:0.3s ease;
+}
+
+nav a:hover{
+    background:linear-gradient(45deg,#00c3ff,#a855f7);
+    transform:translateY(-2px);
+    box-shadow:0 0 15px rgba(0,195,255,0.6);
+}
+
+nav a[href="admission.html"]{
+    background:linear-gradient(45deg,#ff007f,#ff7b00,#facc15);
+    color:white;
+    border:none;
+    box-shadow:0 0 20px rgba(255,77,109,0.7);
+}
+
+/* MAIN CONTAINER: FORM ON RIGHT, ID CARD APPEARS ON LEFT */
 .container{
+    flex:1;
+    width:100%;
+    max-width:1150px;
+    margin:0 auto;
     display:flex;
-    justify-content:center;
+    justify-content:flex-end;
     align-items:flex-start;
     gap:40px;
-    flex-wrap:wrap;
-    padding:50px 20px;
+    padding:50px 30px;
 }
 
-/* FORM BOX */
+/* FORM BOX (RIGHT SIDE) */
 .formBox{
-    width:380px;
-    padding:30px;
+    width:410px;
+    padding:32px;
     border-radius:25px;
-
     background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(12px);
-
-    /* COLORFUL GLOW */
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.18);
     box-shadow:
-        0 0 15px #00c3ff,
-        0 0 30px #6a5acd,
-        0 0 45px #ff4d6d;
-
-    animation:glow 4s linear infinite;
+        0 0 18px #00c3ff,
+        0 0 35px #6a5acd,
+        0 0 50px rgba(255,77,109,0.6);
+    animation:glow 5s linear infinite;
 }
 
-/* ID CARD BOX */
+/* ID CARD BOX (HIDDEN INITIALLY, APPEARS ON LEFT WITHOUT ANIMATION) */
 .cardBox{
-    width:320px;
+    display:none;
+    width:350px;
     padding:30px;
     border-radius:25px;
-
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(12px);
-
+    background:rgba(255,255,255,0.09);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.2);
     box-shadow:
-        0 0 15px #22c55e,
-        0 0 30px #00c3ff,
-        0 0 45px #ff4d6d;
-
-    animation:glow 4s linear infinite;
+        0 0 18px #00c3ff,
+        0 0 35px #6a5acd,
+        0 0 50px rgba(255,77,109,0.5);
+    animation:none;
 }
 
-/* ANIMATION */
-@keyframes glow{
-    0%{
-        filter:hue-rotate(0deg);
-    }
+.cardBox.show{
+    display:block;
+}
 
-    100%{
-        filter:hue-rotate(360deg);
-    }
+@keyframes glow{
+    0%{filter:hue-rotate(0deg);}
+    100%{filter:hue-rotate(360deg);}
 }
 
 /* HEADINGS */
 .formBox h2,
 .cardBox h2{
     text-align:center;
-    margin-bottom:25px;
-    font-size:32px;
-
-    text-shadow:
-        0 0 10px #00c3ff,
-        0 0 20px #ff4d6d;
+    margin-top:0;
+    margin-bottom:24px;
+    font-size:30px;
+    background:linear-gradient(90deg,#00f2fe,#facc15,#ff4d6d);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 15px rgba(0,195,255,0.4);
 }
 
-/* INPUTS */
+/* FORM & INPUTS */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
 form input,
 form textarea{
     width:100%;
-    padding:14px;
-    margin:12px 0;
-    border:none;
-    border-radius:12px;
+    padding:14px 16px;
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:14px;
     outline:none;
-
     background:rgba(255,255,255,0.12);
     color:white;
-    font-size:16px;
-
-    box-shadow:
-        0 0 10px rgba(0,195,255,0.3);
-
-    transition:0.3s;
+    font-size:15px;
+    font-family:inherit;
+    box-shadow:0 0 10px rgba(0,195,255,0.25);
+    transition:0.3s ease;
 }
 
-/* INPUT FOCUS */
 form input:focus,
 form textarea:focus{
     transform:scale(1.02);
-
+    border-color:#00c3ff;
     box-shadow:
         0 0 15px #00c3ff,
-        0 0 30px #ff4d6d;
+        0 0 28px #ff4d6d;
 }
 
-/* PLACEHOLDER */
 ::placeholder{
-    color:#d1d5db;
+    color:#cbd5e1;
 }
 
-/* BUTTON */
+/* FILE INPUT BUTTON */
+input[type="file"]{
+    padding:10px;
+    cursor:pointer;
+}
+
+input[type="file"]::file-selector-button{
+    background:linear-gradient(45deg,#00c3ff,#a855f7);
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+/* SUBMIT BUTTON */
 button{
     width:100%;
     padding:14px;
+    margin-top:4px;
     border:none;
     border-radius:40px;
-
-    background:linear-gradient(45deg,#00c3ff,#6a5acd,#ff4d6d);
-
+    background:linear-gradient(45deg,#00c3ff,#6a5acd,#ff4d6d,#facc15);
+    background-size:200% 200%;
     color:white;
     font-size:18px;
     font-weight:bold;
     cursor:pointer;
-
-    box-shadow:
-        0 0 15px rgba(0,195,255,0.5);
-
-    transition:0.4s;
+    box-shadow:0 0 18px rgba(0,195,255,0.6);
+    transition:0.3s ease;
 }
 
-/* BUTTON HOVER */
 button:hover{
-    transform:scale(1.05);
-
+    transform:scale(1.04);
     box-shadow:
-        0 0 20px #00c3ff,
+        0 0 22px #00c3ff,
         0 0 40px #6a5acd,
-        0 0 60px #ff4d6d;
+        0 0 55px #ff4d6d;
 }
 
-/* ID CARD */
+/* ID CARD INNER DESIGN (NO ANIMATION) */
 #idCard{
+    display:none;
     text-align:center;
-    padding:20px;
+    padding:24px 18px;
     border-radius:20px;
-
-    background:rgba(255,255,255,0.1);
-
-    box-shadow:
-        0 0 15px rgba(255,255,255,0.2);
+    background:linear-gradient(145deg,rgba(15,23,42,0.85),rgba(49,16,66,0.85));
+    border:2px solid #00c3ff;
+    box-shadow:0 0 20px rgba(0,195,255,0.35);
+    animation:none;
 }
 
-/* PHOTO */
 #cardPhoto{
     width:120px;
     height:120px;
     object-fit:cover;
     border-radius:50%;
-    margin-bottom:15px;
-
+    margin-bottom:14px;
     border:4px solid #00c3ff;
-
     box-shadow:
-        0 0 20px #00c3ff,
-        0 0 40px #ff4d6d;
+        0 0 18px #00c3ff,
+        0 0 35px #ff4d6d;
 }
 
-/* NAME */
 #cardName{
-    font-size:28px;
-    margin-bottom:10px;
-
-    color:#00c3ff;
-
-    text-shadow:
-        0 0 10px #00c3ff;
+    font-size:26px;
+    margin:8px 0 12px;
+    color:#00f2fe;
+    text-shadow:0 0 10px rgba(0,242,254,0.7);
 }
 
-/* TEXT */
 #cardClass,
 #cardId{
-    font-size:18px;
-    margin:8px 0;
+    font-size:17px;
+    font-weight:bold;
+    margin:10px 0;
+    padding:8px 14px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
 }
 
-/* MESSAGE */
 #msg{
     text-align:center;
-    margin-top:15px;
+    margin:6px 0 0;
     font-weight:bold;
-    color:#22c55e;
+    color:#4ade80;
 }
 
-/* MOBILE */
-@media(max-width:768px){
-
-.container{
-    flex-direction:column;
-    align-items:center;
-}
-
-.formBox,
-.cardBox{
-    width:90%;
-}
-
-}
-
-button{
-background:#28a745;
-color:white;
-padding:10px 20px;
-border:none;
-cursor:pointer;
-}
-
-.cardBox{
-background:white;
-padding:25px;
-width:260px;
-box-shadow:0 0 10px rgba(0,0,0,0.2);
-text-align:center;
-}
-
-#idCard{
-border:2px solid #2c7be5;
-padding:15px;
-display:none;
-}
-
-#idCard img{
-width:100px;
-height:100px;
-object-fit:cover;
-border-radius:5px;
-}
-
+/* FOOTER */
 footer{
-background:#222;
-color:white;
-text-align:center;
-padding:15px;
+    background:rgba(15,23,42,0.9);
+    color:#e2e8f0;
+    text-align:center;
+    padding:16px;
+    border-top:2px solid transparent;
+    border-image:linear-gradient(90deg,#00c3ff,#a855f7,#ff4d6d,#facc15,#00c3ff) 1;
 }
 
+/* MOBILE RESPONSIVE */
+@media(max-width:850px){
+    .container{
+        flex-direction:column-reverse;
+        align-items:center;
+        justify-content:center;
+        padding:35px 15px;
+    }
+
+    .formBox,
+    .cardBox{
+        width:100%;
+        max-width:410px;
+    }
+}
 </style>
 
 </head>
@@ -320,49 +330,31 @@ padding:15px;
 
 <div class="container">
 
-<div class="formBox">
+<!-- LEFT SIDE: RANDOM ID CARD (APPEARS AFTER SUBMIT, NO ANIMATION) -->
+<div class="cardBox" id="cardBox">
+<h2>ID Card</h2>
+<div id="idCard">
+<img id="cardPhoto" alt="Student Photo">
+<h3 id="cardName"></h3>
+<p id="cardClass"></p>
+<p id="cardId"></p>
+</div>
+</div>
 
+<!-- RIGHT SIDE: ADMISSION FORM -->
+<div class="formBox">
 <h2>Admission Form</h2>
 
 <form id="admissionForm">
-
 <input type="text" name="name" placeholder="Student Name" required>
-
 <input type="text" name="class" placeholder="Class" required>
-
 <input type="text" name="phone" placeholder="Parent Phone" required>
-
 <input type="email" name="email" placeholder="Parent Email" required>
-
 <input type="file" id="photo" accept="image/*" required>
-
-<textarea name="message" placeholder="Additional Message"></textarea>
-
+<textarea name="message" placeholder="Additional Message" rows="3"></textarea>
 <button type="submit">Submit</button>
-
 <p id="msg"></p>
-
 </form>
-
-</div>
-
-
-<div class="cardBox">
-
-<h2>ID Card</h2>
-
-<div id="idCard">
-
-<img id="cardPhoto">
-
-<h3 id="cardName"></h3>
-
-<p id="cardClass"></p>
-
-<p id="cardId"></p>
-
-</div>
-
 </div>
 
 </div>
@@ -372,67 +364,56 @@ padding:15px;
 </footer>
 
 <script>
-
 /* EmailJS */
-
 (function(){
 emailjs.init("C0XgzTh8sivaWP-WG");
 })();
 
 /* PHOTO LOAD */
-
 let photoData="";
 
 document.getElementById("photo").addEventListener("change",function(){
-
 let file=this.files[0];
-
+if(!file) return;
 let reader=new FileReader();
-
 reader.onload=function(e){
 photoData=e.target.result;
-}
-
+};
 reader.readAsDataURL(file);
-
 });
 
-
 document.getElementById("admissionForm").addEventListener("submit",function(e){
-
 e.preventDefault();
 
 /* FORM DATA */
-
 let name=document.querySelector('input[name="name"]').value;
 let cls=document.querySelector('input[name="class"]').value;
 let phone=document.querySelector('input[name="phone"]').value;
 let email=document.querySelector('input[name="email"]').value;
 let message=document.querySelector('textarea[name="message"]').value;
 
-/* STUDENT ID */
+/* RANDOM 4-DIGIT STUDENT ID */
+let randomNum=String(Math.floor(1000+Math.random()*9000));
+let studentId="KC"+randomNum;
 
-let studentId="KC"+Math.floor(Math.random()*10000);
-
-/* ID CARD SHOW */
-
+/* SHOW ID CARD ON LEFT SIDE */
 document.getElementById("cardPhoto").src=photoData;
 document.getElementById("cardName").innerHTML=name;
 document.getElementById("cardClass").innerHTML="Class : "+cls;
 document.getElementById("cardId").innerHTML="Student ID : "+studentId;
 
 document.getElementById("idCard").style.display="block";
+document.getElementById("cardBox").classList.add("show");
+document.getElementById("msg").innerHTML="Admission Submitted Successfully!";
 
 /* EMAIL */
-
 emailjs.sendForm(
 "service_a80cusb",
 "template_koixlel",
 this
-);
+).catch(function(err){ console.log(err); });
 
 /* GOOGLE SHEET */
-
 let data={
 name:name,
 class:cls,
@@ -444,11 +425,11 @@ id:studentId
 
 fetch("https://script.google.com/macros/s/AKfycbz7dq1TmZC4jnGFlwQmnLsJQJR5TnjX-yWs7sW3XmSC2RNcA_bRmX-IYvqwsSgGj5nW/exec",{
 method:"POST",
+mode:"no-cors",
 body:JSON.stringify(data)
-});
+}).catch(function(err){ console.log(err); });
 
 /* SMS */
-
 fetch("https://www.fast2sms.com/dev/bulkV2",{
 method:"POST",
 headers:{
@@ -457,18 +438,16 @@ headers:{
 },
 body:JSON.stringify({
 route:"q",
-message:"New Admission: "+name+" Class:"+cls,
+message:"New Admission: "+name+" Class:"+cls+" ID:"+studentId,
 numbers:"7347651187"
 })
-});
+}).catch(function(err){ console.log(err); });
 
 /* FORM CLEAR */
-
 document.getElementById("admissionForm").reset();
-
 });
-
 </script>
 
 </body>
 </html>
+
